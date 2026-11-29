@@ -267,8 +267,8 @@
       {
         "page": "0xf3480000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The constructor 0x63a0388c stores obj[0] = arg, obj[4] = 0, then calls 0x63d69750(arg); if it returns 1 it stores obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0 (0x63a038a2..0x63a038aa); otherwise obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 (0x63a038ae..0x63a038b6). 0xF3480000 is the base used when 0x63d69750 does not return 1. Not established: the block's identity, what 0x63d69750 tests, and the registers accessed through the object.",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The constructor 0x63a0388c stores obj[0] = arg, obj[4] = 0, then calls 0x63d69750(arg); if it returns 1 it stores obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0 (0x63a038a2..0x63a038aa); otherwise obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 (0x63a038ae..0x63a038b6). 0xF3480000 is the base used when 0x63d69750 does not return 1. Not established: the block's identity, what 0x63d69750 tests, and the registers accessed through the object. Registers accessed through the object (E2820): 39 class methods at 0x63d6a26c..0x63d6a7fe write obj[8]+0x000/0x004/0x010/0x014/0x018/0x040/0x044/0x04C..0x060/0x100..0x148/0x158/0x15C/0x160/0x168 (each read back into obj[4]) and read +0x010; unit chosen by the first word of the config record (0x63d69750 = *cfg); no other user of the object and no other loader or movt of the page.",
         "auto": {
           "domain": "2E"
         }
@@ -313,7 +313,7 @@
         "page": "0xf3502000",
         "literal_loads": 2,
         "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_HV\" (string 0x63ee944a, print 0x63757070). Not established: what DST denotes, field bit widths beyond the printed shift, and writers.",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_HV\" (string 0x63ee944a, print 0x63757070). Not established: what DST denotes, field bit widths beyond the printed shift, and writers. E2820: the dump is the only code that loads or constructs an address on this page (literal and movt scans); no static writer exists in av-cam, so the page stays LOCATED.",
         "auto": {
           "domain": "2E"
         }
@@ -322,7 +322,7 @@
         "page": "0xf3503000",
         "literal_loads": 2,
         "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_H\" (string 0x63ee9491, print 0x63757098). Not established: what DST denotes and writers.",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_H\" (string 0x63ee9491, print 0x63757098). Not established: what DST denotes and writers. E2820: the dump is the only code that loads or constructs an address on this page (literal and movt scans); no static writer exists in av-cam, so the page stays LOCATED.",
         "auto": {
           "domain": "2E"
         }
@@ -331,7 +331,7 @@
         "page": "0xf3506000",
         "literal_loads": 2,
         "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_V\" (string 0x63ee94d8, print 0x637570c0). Not established: what DST denotes and writers.",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_V\" (string 0x63ee94d8, print 0x637570c0). Not established: what DST denotes and writers. E2820: the dump is the only code that loads or constructs an address on this page (literal and movt scans); no static writer exists in av-cam, so the page stays LOCATED.",
         "auto": {
           "domain": "2E"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xf3580000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The constructor 0x63a0388c stores obj[0] = arg, obj[4] = 0, then calls 0x63d69750(arg); if it returns 1 it stores obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0 (0x63a038a2..0x63a038aa); otherwise obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 (0x63a038ae..0x63a038b6). 0xF3580000 is the base used when 0x63d69750 returns 1. Not established: the block's identity and the registers accessed through the object.",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The constructor 0x63a0388c stores obj[0] = arg, obj[4] = 0, then calls 0x63d69750(arg); if it returns 1 it stores obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0 (0x63a038a2..0x63a038aa); otherwise obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 (0x63a038ae..0x63a038b6). 0xF3580000 is the base used when 0x63d69750 returns 1. Not established: the block's identity and the registers accessed through the object. Registers accessed through the object (E2820): 39 class methods at 0x63d6a26c..0x63d6a7fe write obj[8]+0x000/0x004/0x010/0x014/0x018/0x040/0x044/0x04C..0x060/0x100..0x148/0x158/0x15C/0x160/0x168 (each read back into obj[4]) and read +0x010; unit chosen by the first word of the config record (0x63d69750 = *cfg); no other user of the object and no other loader or movt of the page.",
         "auto": {
           "domain": "2E"
         }
@@ -413,9 +413,9 @@
   },
   "functions": {
     "total": 50,
-    "unmapped": 28,
+    "unmapped": 26,
     "located": 3,
-    "decompiled": 19,
+    "decompiled": 21,
     "spec_ready": 0,
     "entry_points": [
       "0x639e4e44",

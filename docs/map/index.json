@@ -25770,6 +25770,9 @@
     "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
       "qemu-a6400"
     ],
+    "2820-avcam-2e-f3480000-f3580000-object-and-dst-pages.md": [
+      "qemu-a6400"
+    ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
     ],
