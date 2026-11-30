@@ -76,8 +76,8 @@
       {
         "tag": "CMP",
         "strings": 25,
-        "state": "LOCATED",
-        "notes": "One of 25 indexed formats. The original SuperStableMovie initialization completion report reads u8 at r4+0x68 and forwards it as SaAcquiredId in r1. Original BL 0x63A8AE6A uses format 0x63F63A91. Replay ends before logger. The upstream producer and other formats remain open. E1823.",
+        "state": "DECOMPILED",
+        "notes": "One of 25 indexed formats. The original SuperStableMovie initialization completion report reads u8 at r4+0x68 and forwards it as SaAcquiredId in r1. Original BL 0x63A8AE6A uses format 0x63F63A91. Replay ends before logger. The upstream producer and other formats remain open. E1823. E2855: all 25 strings have valid PC-relative loads (28 sites, scan in E2855; the index lists 20), and every one passes the format in r0 to the stub logger 0x63c154f4 (E0788), so none is printed. Consumers: the [SFRA][CMD] dispatcher 0x63a81cb4 (9 completion messages), the SET_PATH_CMP close variants (0x63a8232c, 0x63a82d24, 0x63a83c78, 0x63a8323c, 0x63a84f04, 0x63a85114), 0x63a81374, and the SFRS EFFECTMOVIEREC (0x63a88c38, 0x63a88f78), MOTIONSHOTVIDEO (0x63a89762) and SUPERSTABLEMOVIE (0x63a8a88e, 0x63a8af52) completion paths.",
         "auto": {
           "domain": "2C"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "CMR",
         "strings": 22,
-        "state": "LOCATED",
-        "notes": "Three of 22 indexed formats. Original PI1, PI2 and RTG reporting slices compare independent sampled and saved words, update the saved word on change and forward the original sample-minus-current difference shifted right one. Exact formats and operands verified offline, without timing-source or motor behavior. E1819.",
+        "state": "DECOMPILED",
+        "notes": "Three of 22 indexed formats. Original PI1, PI2 and RTG reporting slices compare independent sampled and saved words, update the saved word on change and forward the original sample-minus-current difference shifted right one. Exact formats and operands verified offline, without timing-source or motor behavior. E1819. E2855: all 22 strings have valid PC-relative loads (23 sites, scan in E2855; the index lists 12 of them), and every one passes the format in r0 to the common logger 0x6393ff0c (buffer 0x81, format 0x63abea24, write 0x6393f794). Consumers: ExtInt_PI_dis 0x63846814, sequence-state check 0x638469e6, timer init/cancel/free 0x63846c52/0x63846efa, the CMR state function 0x6384706c (PI1/PI2/RTG timing, Timer START errors 1/2/3, 36 ms brake overrun, UNKNOWN-value checks, InOutMoveError) and the CMRBonobo error checks in 0x6384b4d4 (each after 0x6393e70c with code 0x13..0x16).",
         "auto": {
           "domain": "2C"
         }
